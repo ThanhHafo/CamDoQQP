@@ -1,0 +1,199 @@
+﻿<Window x:Class="CamDoQQP.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Đăng nhập - Dịch vụ cầm đồ Quy Quyền Phát"
+        Height="720" Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+    <Window.Resources>
+        <!-- Style cho Button -->
+        <Style x:Key="LoginButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF2E86AB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF1F5F7A"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF0D4F6B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Style cho TextBox -->
+        <Style x:Key="LoginTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderBrush" Value="#FFCCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#FF2E86AB"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Style cho PasswordBox -->
+        <Style x:Key="LoginPasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderBrush" Value="#FFCCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#FF2E86AB"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <!-- Background gradient -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#FFF5F5F5" Offset="0"/>
+                <GradientStop Color="#FFE8E8E8" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <!-- Main container -->
+        <Border Background="White" CornerRadius="10" Margin="30">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="3" Color="Gray" Opacity="0.3"/>
+            </Border.Effect>
+            <Grid Margin="40">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Logo -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Tên cửa hàng -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Địa chỉ -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Tiêu đề đăng nhập -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Username -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Password -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Checkbox -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Nút Đăng nhập -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Khoảng trống trước footer -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Footer (trạng thái CSDL) -->
+                </Grid.RowDefinitions>
+                <!-- Logo -->
+                <Image x:Name="LogoImage"
+                       Grid.Row="0"
+                       Height="100" Width="100"
+                       Margin="0,10,0,10"
+                       HorizontalAlignment="Center"
+                       Source="/Resources/logo.png"/>
+                <!-- Tên cửa hàng -->
+                <TextBlock Grid.Row="1"
+                           Text="DỊCH VỤ CẦM ĐỒ QUY QUYỀN PHÁT"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="#FF2E86AB"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,5"/>
+                <!-- Địa chỉ -->
+                <TextBlock Grid.Row="2"
+                           Text="D22/27B - Kp. Bình Thuận 2 - Phường Thuận Giao - Tp Hồ Chí Minh"
+                           FontSize="13" Foreground="#FF666666"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+                <!-- Tiêu đề đăng nhập -->
+                <TextBlock Grid.Row="3"
+                           Text="ĐĂNG NHẬP HỆ THỐNG"
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="#FF333333"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+                <!-- Tên đăng nhập -->
+                <StackPanel Grid.Row="4" Margin="0,0,0,10">
+                    <TextBlock Text="Tên đăng nhập:" FontWeight="SemiBold" Foreground="#FF333333" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtUsername" Style="{StaticResource LoginTextBoxStyle}" TabIndex="1"/>
+                </StackPanel>
+                <!-- Mật khẩu -->
+                <StackPanel Grid.Row="5" Margin="0,0,0,15">
+                    <TextBlock Text="Mật khẩu:" FontWeight="SemiBold" Foreground="#FF333333" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="txtPassword" Style="{StaticResource LoginPasswordBoxStyle}"
+                                 TabIndex="2" KeyDown="PasswordBox_KeyDown"/>
+                </StackPanel>
+                <!-- Ghi nhớ đăng nhập -->
+                <CheckBox x:Name="chkRememberMe" Grid.Row="6" Content="Ghi nhớ đăng nhập"
+                          Foreground="#FF666666" VerticalAlignment="Center" TabIndex="3"
+                          Margin="0,0,0,15"/>
+                <!-- Nút đăng nhập -->
+                <Button Grid.Row="7" x:Name="btnLogin" Content="ĐĂNG NHẬP"
+                        Style="{StaticResource LoginButtonStyle}" Height="45"
+                        Click="BtnLogin_Click" TabIndex="4"/>
+                <!-- Khoảng trống trước footer -->
+                <TextBlock Grid.Row="8" Height="10"/>
+                <!-- Trạng thái kết nối CSDL - góc trái dưới -->
+                <TextBlock x:Name="txtDatabaseStatus" Grid.Row="9"
+                           Text="Kết nối CSDL: Đang kiểm tra..."
+                           FontSize="11" Foreground="Gray"
+                           HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                           Margin="0,0,0,15"
+                           Cursor="Hand"
+                           MouseDown="TxtDatabaseStatus_MouseDown"/>
+            </Grid>
+        </Border>
+        <!-- Loading overlay -->
+        <Grid x:Name="LoadingPanel" Background="#80000000" Visibility="Collapsed">
+            <Border Background="White" CornerRadius="10" Width="220" Height="110"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ProgressBar Width="160" Height="10" IsIndeterminate="True" Margin="0,0,0,15"/>
+                    <TextBlock Text="Đang đăng nhập..." FontSize="14"
+                               HorizontalAlignment="Center" Foreground="#FF666666"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,261 @@
+﻿<Window x:Class="CamDoQQP.Views.CameraWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="📷 Camera - Chụp ảnh"
+        Width="800"
+        Height="600"
+        MinWidth="600"
+        MinHeight="450"
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown"
+        Background="#F5F7FA"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <!-- Style cho ComboBox -->
+        <Style x:Key="CameraComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBlueBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- Style cho Button chính -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBlueBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinWidth" Value="130"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="20,0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.9"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Style cho Button phụ -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#6C757D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinWidth" Value="130"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="20,0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5A6268"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Style cho Image Border -->
+        <Style x:Key="ImageBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="#2C3E50"/>
+            <Setter Property="BorderBrush" Value="#1A252F"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="2"/>
+        </Style>
+
+        <!-- Style cho Header Card -->
+        <Style x:Key="HeaderCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.1" Color="Gray"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- PHẦN CHỌN CAMERA -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="0" Style="{StaticResource HeaderCardStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Icon và Label -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" 
+                            VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock Text="📹" FontSize="20" 
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Chọn camera:" 
+                               FontSize="14" 
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="#2C3E50"/>
+                </StackPanel>
+
+                <!-- ComboBox -->
+                <ComboBox Grid.Column="1" 
+                          x:Name="cbCamera"
+                          Style="{StaticResource CameraComboBoxStyle}"
+                          SelectionChanged="cbCamera_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Padding="5,2"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- PHẦN HIỂN THỊ CAMERA -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="1" Style="{StaticResource ImageBorderStyle}">
+            <Grid>
+                <!-- Image Preview -->
+                <Image x:Name="imgPreview" 
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+
+                <!-- Overlay khi chưa có camera -->
+                <Border x:Name="overlayPlaceholder"
+                        Background="#2C3E50"
+                        Visibility="Collapsed">
+                    <StackPanel HorizontalAlignment="Center" 
+                                VerticalAlignment="Center">
+                        <TextBlock Text="📷" 
+                                   FontSize="64" 
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,16"
+                                   Opacity="0.3"/>
+                        <TextBlock Text="Vui lòng chọn camera" 
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
+                                   Opacity="0.7"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="hoặc kết nối thiết bị camera" 
+                                   FontSize="14"
+                                   Foreground="White"
+                                   Opacity="0.5"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Crosshair guide (tùy chọn) -->
+                <Canvas x:Name="crosshairCanvas" 
+                        Visibility="Collapsed"
+                        IsHitTestVisible="False">
+                    <!-- Horizontal line -->
+                    <Line X1="0" X2="800" 
+                          Y1="300" Y2="300"
+                          Stroke="White" 
+                          StrokeThickness="1" 
+                          Opacity="0.3"
+                          StrokeDashArray="5,5"/>
+                    <!-- Vertical line -->
+                    <Line X1="400" X2="400" 
+                          Y1="0" Y2="600"
+                          Stroke="White" 
+                          StrokeThickness="1" 
+                          Opacity="0.3"
+                          StrokeDashArray="5,5"/>
+                </Canvas>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- PHẦN NÚT ĐIỀU KHIỂN -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="2" 
+                Background="White"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0,12,0,0">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.1" Color="Gray"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Hướng dẫn phím tắt -->
+                <StackPanel Grid.Column="0" 
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                    <TextBlock Text="💡" 
+                               FontSize="16" 
+                               Margin="0,0,8,0"
+                               VerticalAlignment="Center"/>
+                    <TextBlock VerticalAlignment="Center">
+                        <Run Text="Phím tắt:" FontWeight="SemiBold" Foreground="#2C3E50"/>
+                        <Run Text="Enter" FontWeight="Bold" Foreground="{StaticResource PrimaryBlueBrush}"/>
+                        <Run Text="- Chụp ảnh |" Foreground="#7F8C8D"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Các nút -->
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button x:Name="btnCapture"
+                            Content="📸 Chụp ảnh"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,0,12,0"
+                            Click="Capture_Click"/>
+
+                    <Button Content="✕ Đóng"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

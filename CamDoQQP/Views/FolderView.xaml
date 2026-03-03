@@ -1,0 +1,405 @@
+﻿<UserControl x:Class="CamDoQQP.Views.FolderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:CamDoQQP.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- MODERN CARD STYLE - Dùng cho các panel chính -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="ModernCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" Opacity="0.08"
+                                      BlurRadius="12" ShadowDepth="2" Direction="270"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- SEARCH TEXTBOX STYLE - Ô tìm kiếm hiện đại -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="SearchTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF333333"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="20,0,10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#FFCCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <Grid>
+                                <!-- Icon tìm kiếm bên trái -->
+                                <Viewbox Width="18" Height="18"
+                                         HorizontalAlignment="Left"
+                                         Margin="12,0,0,0">
+                                    <Path Fill="#FF757575" Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                                </Viewbox>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center"/>
+                                <!-- Placeholder text -->
+                                <TextBlock Text="Tìm kiếm thư mục..."
+                                           Foreground="#FF999999"
+                                           FontSize="14"
+                                           Margin="40,0,12,0"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBlueBrush}"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- IMAGE SEARCH TEXTBOX STYLE - Ô tìm kiếm hình ảnh -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="ImageSearchTextBox" TargetType="TextBox" BasedOn="{StaticResource SearchTextBox}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <Grid>
+                                <!-- Icon tìm kiếm bên trái -->
+                                <Viewbox Width="18" Height="18"
+                                         HorizontalAlignment="Left"
+                                         Margin="12,0,0,0">
+                                    <Path Fill="#FF757575" Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                                </Viewbox>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center"/>
+                                <!-- Placeholder text -->
+                                <TextBlock Text="Tìm kiếm hình ảnh..."
+                                           Foreground="#FF999999"
+                                           FontSize="14"
+                                           Margin="40,0,12,0"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBlueBrush}"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- PRIMARY BUTTON STYLE - Nút tìm kiếm -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBlueBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="24,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.9"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Opacity" Value="0.8"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- FOLDER ICON - Icon thư mục vector -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <DrawingImage x:Key="FolderIcon">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFFFA726"
+                                     Geometry="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- FOLDER ITEM STYLE - Style cho mỗi thư mục (item trong ListBox) -->
+        <!-- Tương tự FolderItemStyle trong app Xưởng In Ấn -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="FolderItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="ItemBorder"
+                                Background="White"
+                                BorderBrush="#FFE0E0E0"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Margin="8"
+                                Padding="16"
+                                Width="160"
+                                Height="140"
+                                Cursor="Hand">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.06"
+                                                  BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                            </Border.Effect>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <!-- Icon thư mục lớn -->
+                                <Viewbox Grid.Row="0" Width="64" Height="64"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource FolderIcon}" Stretch="Uniform"/>
+                                </Viewbox>
+                                <!-- Tên thư mục -->
+                                <TextBlock Grid.Row="1"
+                                           Text="{Binding}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           Foreground="#FF333333"
+                                           Margin="0,12,0,0"
+                                           MaxHeight="40"/>
+                            </Grid>
+                        </Border>
+                        <!-- Trigger hiệu ứng hover và selected -->
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource PrimaryBlueBrush}"/>
+                                <Setter TargetName="ItemBorder" Property="BorderThickness" Value="2"/>
+                                <Setter TargetName="ItemBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#000000" Opacity="0.12"
+                                                          BlurRadius="12" ShadowDepth="3" Direction="270"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#FFF0F7FF"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource PrimaryBlueBrush}"/>
+                                <Setter TargetName="ItemBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- FOLDER LISTBOX STYLE - Style cho ListBox chứa các thư mục -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="FolderListBoxStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource FolderItemStyle}"/>
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <!-- WrapPanel để tự động xuống dòng khi hết chỗ -->
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- IMAGE CARD STYLE - Style cho mỗi hình ảnh trong ImagePanel -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="ImageCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FFE0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" Opacity="0.06"
+                                      BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- SECTION HEADER STYLE - Tiêu đề cho các khu vực -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FF333333"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+    </UserControl.Resources>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- LAYOUT CHÍNH: HEADER Ở TRÊN, NỘI DUNG CHÍNH CHIA 2 CỘT BÊN DƯỚI -->
+    <!-- 1. Header/Toolbar (Auto height)
+         2. Nội dung chính (Fill remaining space): Chia 2 cột - Thư mục trái, Hình ảnh phải -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <Grid Margin="16" Background="#FFF5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Khu vực tìm kiếm thư mục -->
+            <RowDefinition Height="*"/>
+            <!-- Nội dung chính: Thư mục và hình ảnh -->
+        </Grid.RowDefinitions>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- 1. KHU VỰC HEADER / TOOLBAR TÌM KIẾM THƯ MỤC -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="0" Style="{StaticResource ModernCard}" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!-- Ô tìm kiếm với icon -->
+                <TextBox Grid.Column="0"
+                         x:Name="SearchBox"
+                         Style="{StaticResource SearchTextBox}"
+                         Margin="0,0,12,0"/>
+                <!-- Nút tìm kiếm -->
+                <Button Grid.Column="1"
+                        Content="🔍 Tìm kiếm"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="SearchButton_Click"
+                        MinWidth="130"/>
+            </Grid>
+        </Border>
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <!-- 2. NỘI DUNG CHÍNH: GRID CHIA 2 CỘT -->
+        <!-- ═══════════════════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <!-- Thư mục bên trái -->
+                <ColumnDefinition Width="*"/>
+                <!-- Hình ảnh bên phải -->
+            </Grid.ColumnDefinitions>
+            <!-- ═══════════════════════════════════════════════════════════════════ -->
+            <!-- 2.1 KHU VỰC DANH SÁCH THỦ MỤC (BÊN TRÁI) -->
+            <!-- Hiển thị dạng card/tile với icon folder lớn -->
+            <!-- Tự động wrap xuống dòng khi hết chỗ -->
+            <!-- ═══════════════════════════════════════════════════════════════════ -->
+            <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <!-- Tiêu đề khu vực -->
+                    <TextBlock Grid.Row="0"
+                               Text="📁 Thư mục hồ sơ cầm đồ"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+                    <!-- ListBox hiển thị các thư mục dạng card -->
+                    <ListBox Grid.Row="1"
+                             x:Name="FolderList"
+                             Style="{StaticResource FolderListBoxStyle}"
+                             SelectionChanged="FolderList_SelectionChanged"/>
+                </Grid>
+            </Border>
+            <!-- ═══════════════════════════════════════════════════════════════════ -->
+            <!-- 2.2 KHU VỰC HIỂN THỊ HÌNH ẢNH TRONG THỦ MỤC (BÊN PHẢI) -->
+            <!-- Scroll được, ảnh hiển thị dạng card nhỏ, tự động wrap -->
+            <!-- ═══════════════════════════════════════════════════════════════════ -->
+            <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Tiêu đề -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Tìm kiếm hình ảnh -->
+                        <RowDefinition Height="*"/>
+                        <!-- ScrollViewer -->
+                    </Grid.RowDefinitions>
+                    <!-- Tiêu đề khu vực -->
+                    <TextBlock Grid.Row="0"
+                               Text="🖼️ Hình ảnh tài sản cầm đồ"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+                    <!-- Khu vực tìm kiếm hình ảnh -->
+                    <Grid Grid.Row="1" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- Ô tìm kiếm hình ảnh -->
+                        <TextBox Grid.Column="0"
+                                 x:Name="ImageSearchBox"
+                                 Style="{StaticResource ImageSearchTextBox}"
+                                 Margin="0,0,12,0"/>
+                        <!-- Nút tìm kiếm hình ảnh -->
+                        <Button Grid.Column="1"
+                                Content="🔍 Tìm kiếm"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="ImageSearchButton_Click"
+                                MinWidth="130"/>
+                    </Grid>
+                    <!-- ScrollViewer chứa các hình ảnh -->
+                    <ScrollViewer Grid.Row="2"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <!-- WrapPanel để hiển thị ảnh tự động xuống dòng -->
+                        <!-- Code-behind sẽ thêm Image vào đây với Style ImageCardStyle -->
+                        <WrapPanel x:Name="ImagePanel"
+                                   Orientation="Horizontal"
+                                   Margin="0,8,0,0"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
